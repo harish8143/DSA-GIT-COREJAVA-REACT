@@ -1,0 +1,152 @@
+                                                                                React JS
+
+ -> Firstly if we want to use the React JS we have to install node JS in google. 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+what is React JS ?
+
+-> React is a Java Script library used to build user Interfaces for websites  and web apps.
+-> it helps developers to build interactive and fast web apps easily.
+-> React is a component based , which ,means you build small , reusable pieces ( Called components ) and combine them to create a full app.
+-> it is developed by face Book.
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Why React JS ?
+
+-> Easy to learn for anyone who knows Java Script .
+-> Component based Structure helps build large apps faster.
+-> Faster performance using Virtual Dom .
+-> Huge community support and many job opportunities .
+-> Used in many popular apps like Facebook, Instagram, WhatsApp web.
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+What are Components ?
+
+-> A Component is like a small building block of web page.
+-> Each Components does one thing -like showing a button , a header , a card , or a form.
+-> Components makes your code cleaner, reusable  and easier to mange.
+-> In React , we write components using Java Script + Html - like code ( Called JSX ).
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+How To create your First react app ?
+
+-> To create a react app we have two ways
+   i. Create React app (This is default command in react but in recent days they stops the support for this)
+  ii. Vite (Using this vite we will have a faster development)
+
+Firstly create a folder in file manager  and open cmd from there and type i. npm create vite@latest
+                                                                         ii. Project name , select react JS, select java script
+                                                                        iii.cd "project name"
+                                                                         iv. npm install
+                                                                          v. npm run dev
+                                                                          vi. To open the folder and cmd the "code ."
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+What is JSX ?
+-> JSX Stands for Java Script XML.
+-> it lets you write HTML inside Java Script.
+-> Makes it easy to create UI elements directly in your Java Script code.
+-> JSX looks like HTML, but its actually Java Script under the hood.
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+what is DOM and Virtual Dom ?
+
+-> DOM (document Object Model ) is the structure of the web page shown in the browser.
+->In regular Java Script , Updating the DOM can be slow if done too many times.
+-> Virtual DOM is a copy the real DOM used by React.
+-> React updates the Virtual DOM first , finds the changes , and updates only what's needed in the real DOM.
+->This makes the app faster and more efficient.  
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+What are Props ?
+-> Props Stands for properties
+-> Props are used to send the data from One Component to another component (Usually parent to Chid)
+-> They helps make components dynamic and reusable
+-> Think of props like arguments passed to a function
+
+Example :- function (prop){
+                 return <h2>Hello ,{prop.name}<h2/>
+           }
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+what are Hooks ?
+->Hooks are special functions in React that let you use features like state and other react features in functional components
+i. Storing values that can change over time -State Feature
+ii. Running the Code after component renders - side effect feature
+iii. Accessing DOM Values -Ref Feature 
+->Most Used Hooks in react JS
+a. Use State()-state feature
+b. Use Effect()-side effect feature
+c. Use Ref()-Ref feature
+
+->Hooks should be always be called at the top of the component , not inside the loops or conditions
+
+a. Use State :-State in React refers to a JavaScript object that stores dynamic data and determines how a component behaves or renders. When the state changes, the component                                   
+                re-renders automatically.
+
+b. Use Effect :-use effect lets run some code , after the component renders 
+               i. it's used for ->Fetching data from api's
+               ii. Updating the DOM Manually
+                     useEffect(()=>{
+                                       //code
+                          },[]);
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Two way Data Binding :-Two-way binding means that data flows in both directions:
+
+                       From UI to state (when user types something).
+
+                       From state to UI (when data updates programmatically).
+
+📌 Example in Simple Terms:
+When you type into an input box, and that value is also updated in the code (state), and any change in code also reflects back in the input box — that’s two-way binding.
+
+import React, { useState } from 'react';
+
+function Demo() {
+  const [text, setText] = useState("");
+
+  return (
+    <input
+      type="text"
+      value={text}            // state → UI
+      onChange={(e) => setText(e.target.value)}  // UI → state
+    />
+  );
+}
+
+👉 In this example:
+
+value={text} = updates input when state changes.
+
+onChange = updates state when input changes.
+
+✅ This is two-way data binding in React.
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+What is prop Drilling ?
+-> Props are Used to send the data from one component to another component
+-> Passing props through many layers of components , even when some of them don't need that prop directly is called prop drilling
+
+Ex:-      function App(){
+             return <parent userName ="john"/>
+                        }
+
+           function Parent({userName}){
+             return <Child userName ={userName}/>
+                        }
+
+            function Child({userName}){
+             return <p>Hello , {userName}</p>
+                        }
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------

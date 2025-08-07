@@ -1,0 +1,66 @@
+                                                                  Git And Git Hub
+
+==================================================================================================================================================================================
+                                                         
+                                                           Definition and Difference b/w Git and Git Hub
+                                                           ---------------------------------------------
+
+=> Git         : Git is a version control system that helps you track changes in your code .helps in organising the code with the of Branches.
+                  
+        
+               : 🔧 Think of Git as a tool on your computer that manages your project’s history.
+
+               => Use Cases of Git.
+                  ------------------   
+                1.Software Development
+                2.Project Management
+                3.Tracking Versions
+
+=> GitHub      : GitHub is a cloud-based platform that hosts your Git repositories online. It allows you to share code, collaborate with others, and store backups of your Git 
+                 projects.
+             
+               : 🌐 Think of GitHub as a website where you can upload your Git projects and work with teammates.
+
+==================================================================================================================================================================================
+      =>In folders we have to make folder a repo folder and we use command like "git in it"
+
+       => To connect or sync with local git and cloud based GitHub , we have to use the commands
+        
+          >git config --global user.name  "harish8143"
+          >git config --global user. Email "harishstambam8143@gmail.com"
+          
+          For checking these email and user has been synced or not. we have to give the command like "git config --list"
+
+        
+      => For adding it Staging area we have to use command " git add --all (or)   git add (.) or git add "File Name"   
+
+      => And similarly when we are moving the code to commit we have to use command " git commit -m 'this is a message we to write ur own to recogise file. ex : index file
+         added' ".  Command : git add -m "Message"
+         ->In fact  for Skipping the staging area and commit the code directly we have to use the command : git commit -a -m "Message"
+
+      => for checking the file is added or not the command we use "git log"
+
+      Next
+      => This command is for in which repository the code has go we use command  "git remote add origin https://github.com/harish8143/projectOne.git"
+
+      =>Similarly for checking "git remote -v"
+
+      => For pushing the code we have to use the command " git push origin master"    
+================================================================================================================================================================================
+
+                                                                    Command git diff
+                                                                 ------------------------
+=> git diff : It helps you see what has changed — like lines added, removed, or modified — before committing .  This is only in git not in github
+
+1. Working directory and staging area
+
+2. Staging area and last commit
+
+3. Two specific commits (if you specify them) 
+
+And the command is : git diff
+
+=> Similarly for checking the difference between staging and area and commit we use command like :   git diff --staged 
+
+=> Similarly for removing the file from git (commit) we use the command like : git rm --cached filename
+                                      

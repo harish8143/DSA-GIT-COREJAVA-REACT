@@ -1,0 +1,228 @@
+                                                                       Data Structured Algorithms
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+1. Linear Search
+2. Binary Search 
+3. Bubble Sort
+4. Selection Sort 
+5. Insertion Sort 
+6. Merge Sort
+7. Quick Sort 
+8. Counting Sort 
+9. Radix Sort 
+10. Heap Sort
+11. Bucket Sort
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+1. Linear Search :-  A searching algorithm that checks each element in a list sequentially until the target element is found or the list ends.It will take time to Search the Index. And the Big "O" Notation      => O(n)
+
+public class LinearSearch {
+	public static void main (String[]args) {
+		
+		int nums[]= {2,3,5,6,7,8,11};
+		int target=88;
+		
+		int result=linearSearch(nums,target);
+		
+		if(result !=-1) {
+		System.out.println("The Value has been found in the index of :"+result);
+		}
+		else {
+			System.out.println("The element is not found");
+		}
+		}
+		
+
+	public static int linearSearch(int[] nums, int target) {
+		for (int i=0;i<nums.length;i++) {
+			if(nums[i]==target) {
+				return i;
+			}
+		}
+		
+		
+		return -1;
+	}
+	
+
+}
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2.Binary Search :- A searching algorithm that repeatedly divides a sorted list in half to find the target element efficiently. It will reduce the time for Searching the Index. And the Big "O" Notation      => O(log(n)
+left + Right/2. we get mid value. and the target is greater than right side it will move to left side.it will continue  upto we get index value
+
+{3,4,5,6,7,89}
+s            e
+
+s+e/2
+
+public class LinearSearch {
+	public static void main (String[]args) {
+		
+		int nums[]= {2,3,5,6,7,8,11};
+		int target=88;
+		
+		int result=linearSearch(nums,target);
+		
+		if(result !=-1) {
+		System.out.println("The Value has been found in the index of :"+result);
+		}
+		else {
+			System.out.println("The element is not found");
+		}
+		}
+		
+
+	public static int linearSearch(int[] nums, int target) {
+		int left=0;
+                int right=nums.length-1;
+                while(left <=right){
+                     int mid=(left+right)/2
+               if(nums[mid]==target){
+                   return mid;
+                 }
+               else if(nums[mid] <target){
+                    return mid+1;
+                }
+                else(nums[mid] >target){
+                    return mid-1;
+                }
+                }
+
+		}
+		
+		
+		return -1;
+	}
+}
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+3. Bubble Sort :-  A sorting algorithm that repeatedly swaps adjacent elements if they are in the wrong order until the list is sorted. we have to arrange the array in the form of Ascending Order.The Time complexity of the Bubble sort is Big "O" Notaion of nsquare O(n2)
+
+
+
+package LinearSearchPractice;
+
+public class BubbleSort {
+	public static void main (String[]args) {
+		int nums[]= {7,4,5,3,9,3,1};
+		int size=nums.length;
+		int temp=0; 
+		
+		System.out.println("Before sorting the array");
+		for(int num : nums) {
+			System.out.print(num+" ");
+		}
+		
+		
+		for(int i=0; i<size;i++) {
+			for(int j=0;j<size-1;j++) {
+				if(nums[j]>nums[j+1]) {
+					temp=nums[j];
+					nums[j]=nums[j+1];
+					nums[j+1]=temp;
+				}
+			}
+		}
+		
+		
+		System.out.println();
+		
+		System.out.println("After sorting the array");
+		for(int num : nums) {
+			System.out.print(num+" ");
+		}
+	}
+
+}
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+4. Selection Sort :-   A sorting algorithm that repeatedly finds the smallest (or largest) element from the unsorted part and swaps it with the first unsorted element.
+                  =>Selection Sort is better than Bubble Sort because it makes fewer swaps, which makes it slightly faster and more efficient for small datasets. Bubble sort consumes more steps instead selection sort has less steps and time complexity. However we will use same Big "O" notation for both bubble sort and selection sort.
+
+
+
+
+
+package LinearSearchPractice;
+
+public class SelectionSort {
+	public static void main (String[]args) {
+		int nums[]= {6,4,7,3,9,2};
+		int temp=0;
+		int size=nums.length;
+		int midIndex=-1;
+		
+		
+	  System.out.println("This is the array of Before Sorting");
+	   for (int num : nums) {
+		   System.out.print(num+" ");
+	   }
+	   
+	   
+	   for (int i=0; i<size;i++) {
+		   midIndex=i;
+		   for (int j=i+1;j<size;j++) {
+			   if(nums[midIndex] > nums[j]) {
+				   midIndex=j;
+			   }
+			   temp=nums[midIndex];
+			   nums[midIndex]=nums[i];
+			   nums[i]=temp;
+			   
+		   }
+	   } 
+	   System.out.println();
+	   System.out.println("This is the Array of After Sorting");
+	   for (int num : nums) {
+		   System.out.print(num + " ");
+	   }
+	}
+
+}
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+5. Insertion Sort :- A sorting algorithm that builds the final sorted list one element at a time by picking an element and placing it in its correct position. And in this Insertion sorting we don't swap we will Shit the value
+
+
+
+
+package LinearSearchPractice;
+
+public class InsertionSort {
+	public static void main (String[]args) {
+		int arr[]= {3,5,6,1,4,2};
+		
+		System.out.println("This is the Array Before Shifting");
+		for(int num : arr) {
+			System.out.print(num + " ");
+		}
+		
+		for(int i=1; i<arr.length;i++) {
+			int key=arr[i];
+			int j=i-1;
+			
+			while(j>=0 && arr[j]>key) {
+				arr[j+1]=arr[j];
+				j--;
+			}
+			arr[j+1]=key;
+		}
+		
+		System.out.println();
+		System.out.println("This is the array After Shifting");
+		for(int num : arr) {
+			System.out.print(num + " ");
+		}
+	}
+
+}
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+6. Quick Sort :- 	

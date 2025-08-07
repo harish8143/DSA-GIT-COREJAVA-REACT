@@ -1,0 +1,219 @@
+                                                                       Core Java 
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+Java is a high level programming language which is used to build enterprise level and web applications
+Java provides a feature like platform independent ,portability robust and security purpose
+we use java for using oops concept
+
+
+=> What is the difference between JDK, JRE and JVM ?
+  
+JDK :- Java Development kit is a software development kit it provides needed tools to write , compile and run the java programs 
+
+
+JRE :- Java Runtime Environment it is used to run the java applications and it doesn't provide needed tools like compiler.
+
+JVM :- Java virtual machine it is a part of JRE that runs java byte code and provides platform independent execution environment.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Oop's Concept :-    Object-Oriented Programming (OOP) is a programming style based on the concept of objects, which contain data (fields) and code (methods).
+
+Encapsulation
+Abstraction
+Inheritance 
+Polymorphism
+
+Encapsulation : Encapsulation is the concept of the wrapping the data(Variables) and code(methods) that operates in a single class. It will help to protect the
+                Unauthorized access from the user by using access modifiers
+
+Inheritance   : Inheritance is a mechanism  by which one class can inherit its methods and filed of another class. it promotes code Resusibility.
+
+Polymorphism  : It allows methods to do different things based on thier Objects. Two types  -> RunTime polymorphism(method Overriding) 
+                                                                                            -> Compile Time polymporphism(method OverLoading)
+
+Abstraction   :Hiding the crucial information and and Showing the decoide data
+
+
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+Method Overloading :- Method overloading means having multiple methods with the same name but different parameters in the same class.
+-----------------                    
+
+ class Calculator {
+    // Method 1
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    // Method 2 (Overloaded)
+    double add(double a, double b) {
+        return a + b;
+    }
+}
+
+
+Method Over riding :- Method overriding means redefining a method of the parent class in a child class using the same method name and parameters.
+-------------------
+
+class Animal {
+    void sound() {
+        System.out.println("Animal makes a sound");
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+                                                                       Concepts
+1. Threads
+2. Collections
+                                                                      
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+1. Threads :-  
+               =>  A thread is the smallest unit of execution in a process, allowing multiple tasks to run concurrently within the same program.
+               =>  We have to extend with the Thread so that we can perfome the program.
+               =>  In a simple definition for Threads is we can do multiple things or taks at a same time.
+
+
+
+   Example :-       For Thread                                       
+
+
+class A extends Thread{
+    public void run() {
+    	for(int i=1; i<20;i++) {
+    		System.out.println("Hi");
+
+           try {
+				Thread.sleep(10);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+              
+
+    	}
+    }
+}
+
+
+class B extends Thread{
+	public void run() {
+		for(int i=1;i<20;i++) {
+			System.out.println("Hello");
+                  try {
+				Thread.sleep(10);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		}
+	}
+}
+
+public class Threadsssss {
+	public static void main (String[]args) {
+		
+		A obj1 = new A();
+		B obj2 = new B();
+		
+		obj1.start();
+		obj2.start();
+		
+	}
+
+}
+
+
+                                               ============================================================================
+
+
+       =>Runnable Interface :-    An interface that allows defining a thread by implementing run() method, making it more flexible since a class can still extend another class.
+
+
+        Example :-    For Runnable Interface
+
+                                    package LinearSearchPractice;
+
+
+class X implements  Runnable{
+	
+	public void run() {
+		for (int i=1;i<10;i++) {
+		System.out.println("Hi");
+		try {
+			Thread.sleep(10);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		}
+	}
+}
+
+class y implements  Runnable {
+	public void run() {
+		for (int i=1;i<10;i++) {
+			System.out.println("Hello");
+			try {
+				Thread.sleep(10);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			}
+	}
+}
+
+public class Runnable1 {
+	public static void main (String []args) {
+		
+		X obj1=new X();
+		y obj2=new y();
+		
+		Thread t1=new Thread(obj1);
+		Thread t2=new Thread(obj2);
+		
+		t1.start();
+		t2.start();
+		
+	}
+
+}
+
+                                                                Thread States in Java
+                                              --------------------------------------------------
+                   
+                                             -> New – The thread is created but not started yet. 
+                                             -> Runnable – The thread is ready to run but waiting for CPU time.
+                                             -> Blocked – The thread is waiting for a lock to be released.
+                                             -> Waiting – The thread is waiting indefinitely for another thread's signal.
+                                             -> Timed Waiting – The thread is waiting for a specified time.
+                                             -> Terminated – The thread has completed execution or was stopped.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+2. Collections :- A framework in Java that provides a set of classes and interfaces to store, manipulate, and manage groups of objects efficiently.
+
+                  Here   i. Collection API is a concept
+                         ii. Collections is an Interface
+                        iii. Collections is a class  
+     
+                                                                   Collection                                                      Collection API
+                                                     1.List        2.Queue      3.Set                                              4.Map
+                                                   -> ArrayList   -> DeQueue    -> HashSet                                         ->HashMap
+                                                   ->LinkedList                 ->LinkeHashSet                                     ->LinkedHashMap
+                                                                                ->TreeSet                                          ->TreeMap
+                
+             
